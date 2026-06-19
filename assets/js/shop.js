@@ -45,10 +45,10 @@
         const filters = {
             minPrice: minPrice,
             maxPrice: maxPrice,
-            availability: null,//Radio
+            availability: [],//Radio
             size: null,//Radio
             color: [], //CheckBox
-            brand: null,//Radio
+            brand: [],//CheckBox
             sale: null,//Radio
         };
 
@@ -64,10 +64,16 @@
             updatePagination();
         });
         $('input[name="availability"]').on("change", function () {
-            filters.availability = $(this).attr("id") === "inStock" ? "In Stock" : "Out Stock";
+            filters.availability = $('input[name="availability"]:checked')
+                .map(function () {
+                    return $(this).attr("id") === "inStock"
+                        ? "In Stock"
+                        : "Out Stock";
+                }).get();
             applyFilters();
             updateMetaFilter();
             updatePagination();
+            scrollToShop();
         });
         $('input[name="size"]').on("change", function () {
             const sizeId = $(this).attr("id");
@@ -76,6 +82,7 @@
             applyFilters();
             updateMetaFilter();
             updatePagination();
+            scrollToShop();
         });
         $('input[name="color"]').on("change", function () {
             filters.color = $('input[name="color"]:checked')
@@ -87,14 +94,23 @@
             applyFilters();
             updateMetaFilter();
             updatePagination();
+            scrollToShop();
         });
         $('input[name="brand"]').on("change", function () {
-            const brandId = $(this).attr("id");
-            const label = $(`label[for="${brandId}"]`);
-            filters.brand = label.find(".brand-text").text().trim();
+            // const brandId = $(this).attr("id");
+            // const label = $(`label[for="${brandId}"]`);
+            // filters.brand = label.find(".brand-text").text().trim();
+            filters.brand = $('input[name="brand"]:checked')
+                .map(function () {
+                    const brandId = $(this).attr("id");
+                    return $(`label[for="${brandId}"]`).find(".brand-text").text().trim();
+                })
+                .get();
+
             applyFilters();
             updateMetaFilter();
             updatePagination();
+            scrollToShop();
         });
         $('input[name="sale"]').on("change", function () {
             const saleId = $(this).attr("id");
@@ -119,10 +135,18 @@
             const appliedFilters = $("#applied-filters");
             const metaFilterShop = $(".meta-filter-shop");
             appliedFilters.empty();
-            if (filters.availability) {
-                appliedFilters.append(
-                    `<span class="filter-tag remove-tag" data-filter="availability"><span class="icon icon-Close"></span> Availability: ${filters.availability} </span>`
-                );
+
+            if (filters.availability.length) {
+                filters.availability.forEach((status) => {
+                    appliedFilters.append(
+                        `<span class="filter-tag remove-tag"
+                data-filter="availability"
+                data-value="${status}">
+                <span class="icon icon-Close"></span>
+                Availability: ${status}
+            </span>`
+                    );
+                });
             }
             if (filters.minPrice > minPrice || filters.maxPrice < maxPrice) {
                 appliedFilters.append(
@@ -144,10 +168,12 @@
                     );
                 });
             }
-            if (filters.brand) {
-                appliedFilters.append(
-                    `<span class="filter-tag remove-tag " data-filter="brand"><span class="icon icon-Close"></span> Brand: ${filters.brand}</span>`
-                );
+            if (filters.brand.length) {
+                filters.brand.forEach((brand) => {
+                    appliedFilters.append(
+                        `<span class="filter-tag remove-tag" data-filter="brand" data-value="${brand}"><span class="icon icon-Close"></span>Brand: ${brand}</span>`
+                    );
+                });
             }
             if (filters.sale) {
                 appliedFilters.append(
@@ -161,6 +187,27 @@
             if ($(".meta-filter-shop").hasClass("active") == false) {
                 limitLayout();
             }
+
+
+            let filterCount = 0;
+
+            filterCount += filters.availability.length;
+            if (filters.size) filterCount++;
+            if (filters.sale) filterCount++;
+
+            filterCount += filters.brand.length;
+            filterCount += filters.color.length;
+
+            if (
+                filters.minPrice > minPrice ||
+                filters.maxPrice < maxPrice
+            ) {
+                filterCount++;
+            }
+
+            $(".count-filter")
+                .text(`(${filterCount})`)
+                .toggle(filterCount > 0);
         }
 
         $("#applied-filters").on("click", ".remove-tag", function () {
@@ -173,8 +220,20 @@
                 priceSlider.noUiSlider.set([minPrice, maxPrice]);
             }
             if (filterType === "availability") {
-                filters.availability = null;
-                $('input[name="availability"]').prop("checked", false);
+
+                filters.availability = filters.availability.filter(
+                    item => item !== filterValue
+                );
+
+                $('input[name="availability"]').each(function () {
+                    const status = $(this).attr("id") === "inStock"
+                        ? "In Stock"
+                        : "Out Stock";
+
+                    if (status === filterValue) {
+                        $(this).prop("checked", false);
+                    }
+                });
             }
             if (filterType === "size") {
                 filters.size = null;
@@ -193,8 +252,22 @@
                 });
             }
             if (filterType === "brand") {
-                filters.brand = null;
-                $('input[name="brand"]').prop("checked", false);
+                filters.brand = filters.brand.filter(
+                    brand => brand !== filterValue
+                );
+
+                $('input[name="brand"]').each(function () {
+                    const brandId = $(this).attr("id");
+
+                    const brandText = $(`label[for="${brandId}"]`)
+                        .find(".brand-text")
+                        .text()
+                        .trim();
+
+                    if (brandText === filterValue) {
+                        $(this).prop("checked", false);
+                    }
+                });
             }
             if (filterType === "sale") {
                 filters.sale = null;
@@ -207,10 +280,10 @@
         function resetAllFilters() {
             filters.minPrice = minPrice;
             filters.maxPrice = maxPrice;
-            filters.availability = null;
+            filters.availability = [];
             filters.size = null;
             filters.color = [];
-            filters.brand = null;
+            filters.brand = [];
             filters.sale = null;
 
             priceSlider.noUiSlider.set([minPrice, maxPrice]);
@@ -251,9 +324,10 @@
                 if (price < filters.minPrice || price > filters.maxPrice) {
                     showProduct = false;
                 }
-                if (filters.availability) {
+                if (filters.availability.length) {
                     const availabilityStatus = product.data("availability");
-                    if (filters.availability !== availabilityStatus) {
+
+                    if (!filters.availability.includes(availabilityStatus)) {
                         showProduct = false;
                     }
                 }
@@ -283,9 +357,10 @@
                         showProduct = false;
                     }
                 }
-                if (filters.brand) {
+                if (filters.brand.length) {
                     const brand = product.data("brand");
-                    if (brand !== filters.brand) {
+
+                    if (!filters.brand.includes(brand)) {
                         showProduct = false;
                     }
                 }
@@ -308,7 +383,6 @@
             });
 
             const allProduct = $(".wrapper-shop .card-product").length;
-            console.log(visibleProductCountGrid);
             $("#product-count-grid").html(
                 `Showing <span class="count">${visibleProductCountGrid}</span> of ${allProduct} ${visibleProductCountGrid === 1 ? "products:" : "products:"}`
             );
@@ -863,6 +937,19 @@
         }
     }
 
+
+    var scrollToShop = () => {
+        const $target = $(".wrapper-control-shop");
+
+        if (!$target.length) return;
+
+        const targetTop = $target.offset().top;
+        const viewportOffset = window.innerHeight * 0.3;
+
+        $("html, body").animate({
+            scrollTop: targetTop - viewportOffset
+        }, 100);
+    }
 
     $(function () {
         rangeTwoPrice();

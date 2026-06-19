@@ -933,45 +933,55 @@
                         : $a.clone().children("i").remove().end().text().trim();
 
                     const activeClass = $a.hasClass("active") ? "active" : "";
-                    const hasLv2 = $li.hasClass("has-menu_lv2");
+                    const hasLv2 = $li.hasClass("has-menu-lv2");
                     const subIdLv2 = `${id}-lv2-${j}`;
 
                     if (!hasLv2) {
                         $subNav.append(`
-                        <li>
-                            <a href="${href}" class="sub-nav-link ${activeClass}">
-                                ${text}
-                            </a>
-                        </li>
-                    `);
+        <li>
+            <a href="${href}" class="sub-nav-link ${activeClass}">
+                ${text}
+            </a>
+        </li>
+    `);
                     } else {
                         const $group = $(`
-                        <li>
-                            <a href="#${subIdLv2}" class="collapsed sub-nav-link"
-                               data-bs-toggle="collapse" aria-expanded="false" aria-controls="${subIdLv2}">
-                                ${text}
-                                <span class="icon ${$iconArrow2}"></span>
-                            </a>
-                            <div id="${subIdLv2}" class="collapse">
-                                <ul class="sub-nav-menu sub-menu-level-2"></ul>
-                            </div>
-                        </li>
-                    `);
+        <li>
+            <a href="#${subIdLv2}" class="collapsed sub-nav-link ${activeClass}"
+               data-bs-toggle="collapse"
+               aria-expanded="false"
+               aria-controls="${subIdLv2}">
+                ${text}
+                <span class="icon ${$iconArrow2}"></span>
+            </a>
 
-                        $li.find("> .sub-menu-lv2 > li > a.sub-menu_link").each(function () {
-                            const $lv2a = $(this);
-                            const lv2Href = $lv2a.attr("href") || "#";
-                            const lv2Text = $lv2a.text().trim();
-                            const lv2Active = $lv2a.hasClass("active") ? "active" : "";
+            <div id="${subIdLv2}" class="collapse">
+                <ul class="sub-nav-menu sub-menu-level-2"></ul>
+            </div>
+        </li>
+    `);
 
-                            $group.find(".sub-menu-level-2").append(`
-                            <li>
-                                <a href="${lv2Href}" class="sub-nav-link ${lv2Active}">
-                                    ${lv2Text}
-                                </a>
-                            </li>
-                        `);
-                        });
+                        $li.find("> .sub-menu-lv2 .sub-menu_list > li > a.sub-menu_link")
+                            .each(function () {
+                                const $lv2a = $(this);
+
+                                const lv2Href = $lv2a.attr("href") || "#";
+                                const lv2Text = $lv2a.find(".text").length
+                                    ? $lv2a.find(".text").text().trim()
+                                    : $lv2a.text().trim();
+
+                                const lv2Active = $lv2a.hasClass("active")
+                                    ? "active"
+                                    : "";
+
+                                $group.find(".sub-menu-level-2").append(`
+                <li>
+                    <a href="${lv2Href}" class="sub-nav-link ${lv2Active}">
+                        ${lv2Text}
+                    </a>
+                </li>
+            `);
+                            });
 
                         $subNav.append($group);
                     }

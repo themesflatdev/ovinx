@@ -590,7 +590,7 @@ a {
     transition: opacity 0.3s ease;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 12px 30px rgba(0, 0, 0, 0.12);
 
-    z-index: 50;
+    z-index: 100;
     @include flex(center, center);
     @include transition3;
 

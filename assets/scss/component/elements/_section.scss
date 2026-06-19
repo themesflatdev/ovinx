@@ -583,3 +583,73 @@
         }
     }
 }
+
+.section-thank-order {
+    .box-thank {
+        padding: 40px;
+        border: 2px dashed var(--success);
+        text-align: center;
+        color: var(--success);
+        background: var(--surface);
+    }
+
+    .box-thank {
+        margin-bottom: 30px;
+    }
+
+    .list-infor,
+    .text-desc {
+        margin-bottom: 20px;
+    }
+
+    .box-order-detail {
+        margin-bottom: 20px;
+
+        .title {
+            margin-bottom: 12px;
+        }
+    }
+
+    .table-order_thank {
+        border-top: 1px solid var(--line);
+        border-right: 1px solid var(--line);
+
+        .tb-row {
+            display: flex;
+            // align-items: center;
+        }
+
+        .tb-col_left {
+            flex: 3;
+
+            &.tb-title {
+                color: var(--text-primary);
+                font-weight: 600;
+            }
+        }
+
+        .tb-col_right {
+            flex: 1;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .tb-col_left,
+        .tb-col_right {
+            padding: 10px;
+            border-left: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+    }
+
+    .box-ship-address {
+        .title {
+            margin-bottom: 12px;
+        }
+
+        .list-address {
+            display: grid;
+            gap: 6px;
+        }
+    }
+}
