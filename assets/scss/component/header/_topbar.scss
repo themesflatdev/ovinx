@@ -1,0 +1,46 @@
+@use "../../abstracts/index"as *;
+
+
+.tf-topbar {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    position: relative;
+
+    .br-line {
+        &.fake-class {
+            position: absolute;
+            left: 0;
+            right: 0;
+        }
+    }
+
+    &.topbar-v2 {
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+}
+
+.swiper-topbar {
+    &.swiper-vertical {
+        height: 26px;
+    }
+
+    .text-adver {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 8px;
+
+        .coppyText {
+            padding-left: 10px;
+            padding-right: 10px;
+            border-radius: 99px;
+            border: 1px dashed var(--white);
+
+            &.line-primary {
+                border-color: var(--text-prmary);
+            }
+        }
+    }
+}

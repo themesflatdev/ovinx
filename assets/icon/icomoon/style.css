@@ -1,0 +1,237 @@
+@font-face {
+  font-family: 'icomoon';
+  src:  url('fonts/icomoon.eot?pjx77z');
+  src:  url('fonts/icomoon.eot?pjx77z#iefix') format('embedded-opentype'),
+    url('fonts/icomoon.ttf?pjx77z') format('truetype'),
+    url('fonts/icomoon.woff?pjx77z') format('woff'),
+    url('fonts/icomoon.svg?pjx77z#icomoon') format('svg');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+[class^="icon-"], [class*=" icon-"] {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: 'icomoon' !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-Video:before {
+  content: "\e945";
+}
+.icon-Truck:before {
+  content: "\e944";
+}
+.icon-Package2:before {
+  content: "\e940";
+}
+.icon-SealPercent2:before {
+  content: "\e941";
+}
+.icon-KeyReturn:before {
+  content: "\e942";
+}
+.icon-Lifebuoy:before {
+  content: "\e943";
+}
+.icon-HighBeam:before {
+  content: "\e93a";
+}
+.icon-Oil:before {
+  content: "\e93b";
+}
+.icon-Turbo:before {
+  content: "\e93c";
+}
+.icon-CarRim:before {
+  content: "\e93d";
+}
+.icon-CarBattery:before {
+  content: "\e93e";
+}
+.icon-Caliper:before {
+  content: "\e93f";
+}
+.icon-ClockCountdown:before {
+  content: "\e933";
+}
+.icon-SignOut:before {
+  content: "\e934";
+}
+.icon-GearSix:before {
+  content: "\e935";
+}
+.icon-Tag:before {
+  content: "\e936";
+}
+.icon-Package:before {
+  content: "\e937";
+}
+.icon-HouseLine:before {
+  content: "\e938";
+}
+.icon-ReceiptX:before {
+  content: "\e939";
+}
+.icon-Timer:before {
+  content: "\e92e";
+}
+.icon-Chats:before {
+  content: "\e92f";
+}
+.icon-Headset:before {
+  content: "\e930";
+}
+.icon-ArrowClockwise:before {
+  content: "\e931";
+}
+.icon-Lightning:before {
+  content: "\e932";
+}
+.icon-SlidersHorizontal:before {
+  content: "\e92d";
+}
+.icon-Grid4Col:before {
+  content: "\e929";
+}
+.icon-Grid3Col:before {
+  content: "\e92a";
+}
+.icon-Grid2Col:before {
+  content: "\e92b";
+}
+.icon-List:before {
+  content: "\e92c";
+}
+.icon-Minus:before {
+  content: "\e927";
+}
+.icon-Plus:before {
+  content: "\e928";
+}
+.icon-ShareNetwork:before {
+  content: "\e926";
+}
+.icon-EyeSlash:before {
+  content: "\e923";
+}
+.icon-EyeOpen:before {
+  content: "\e924";
+}
+.icon-HeartFill:before {
+  content: "\e925";
+}
+.icon-Close2:before {
+  content: "\e921";
+}
+.icon-Close:before {
+  content: "\e922";
+}
+.icon-Check:before {
+  content: "\e920";
+}
+.icon-Sidebar:before {
+  content: "\e91f";
+}
+.icon-OpenMenu:before {
+  content: "\e91e";
+}
+.icon-Star:before {
+  content: "\e900";
+}
+.icon-Quote:before {
+  content: "\e901";
+}
+.icon-ArrowsLeftRight:before {
+  content: "\e902";
+}
+.icon-ArrowUpRight:before {
+  content: "\e903";
+}
+.icon-CalendarBlank:before {
+  content: "\e904";
+}
+.icon-CaretDownV2:before {
+  content: "\e917";
+}
+.icon-CaretLeftV2:before {
+  content: "\e91b";
+}
+.icon-CaretRightV2:before {
+  content: "\e91c";
+}
+.icon-CaretUpV2:before {
+  content: "\e91d";
+}
+.icon-CaretDown:before {
+  content: "\e905";
+}
+.icon-CaretLeft:before {
+  content: "\e906";
+}
+.icon-CaretRight:before {
+  content: "\e907";
+}
+.icon-Hearth:before {
+  content: "\e908";
+}
+.icon-EnvelopeSimple:before {
+  content: "\e909";
+}
+.icon-FacebookLogoStroke:before {
+  content: "\e90a";
+}
+.icon-FacebookLogoFill:before {
+  content: "\e90b";
+}
+.icon-InstagramLogoStroke:before {
+  content: "\e90c";
+}
+.icon-InstagramLogoFill:before {
+  content: "\e90d";
+}
+.icon-MagnifyingGlass:before {
+  content: "\e90e";
+}
+.icon-MapPinLine:before {
+  content: "\e90f";
+}
+.icon-PhoneCall:before {
+  content: "\e910";
+}
+.icon-PinterestLogoFill:before {
+  content: "\e911";
+}
+.icon-SealPercent:before {
+  content: "\e912";
+}
+.icon-ShoppingBagOpen:before {
+  content: "\e913";
+}
+.icon-SquaresFour:before {
+  content: "\e914";
+}
+.icon-TwitterLogo:before {
+  content: "\e915";
+}
+.icon-User:before {
+  content: "\e916";
+}
+.icon-XLogoFill:before {
+  content: "\e918";
+}
+.icon-YoutubeLogo:before {
+  content: "\e919";
+}
+.icon-YoutubeLogoFill:before {
+  content: "\e91a";
+}

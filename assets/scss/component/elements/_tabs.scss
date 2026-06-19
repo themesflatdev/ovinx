@@ -1,0 +1,170 @@
+@use "../../abstracts/index"as *;
+
+.flat-animate-tab {
+    overflow: hidden;
+
+    .tab-content {
+        position: relative;
+    }
+
+    .tab-pane {
+        display: block;
+        pointer-events: none;
+        opacity: 0;
+        visibility: hidden;
+        position: absolute;
+        z-index: 1;
+        top: 0;
+        left: 0;
+        right: 0;
+        -webkit-transform: translateY(30px);
+        -ms-transform: translateY(30px);
+        transform: translateY(30px);
+        transition-timing-function: ease-in;
+        transition-duration: 0.2s;
+
+        &.active {
+            pointer-events: auto;
+            opacity: 1;
+            visibility: visible;
+            position: relative;
+            z-index: 2;
+            -webkit-transform: none;
+            -ms-transform: none;
+            transform: none;
+            transition-timing-function: ease-out;
+            transition-duration: 0.3s;
+            transition-delay: 0.3s;
+        }
+    }
+
+    &.fade-to-right {
+        .tab-pane {
+            &:not(.active) {
+                -webkit-transform: translateX(30px);
+                -ms-transform: translateX(30px);
+                transform: translateX(30px);
+            }
+        }
+    }
+}
+
+.flat-animate-tab-2 {
+    overflow: hidden;
+
+    .tab-content {
+        position: relative;
+    }
+
+    .tab-pane {
+        display: block;
+        pointer-events: none;
+        opacity: 0;
+        visibility: hidden;
+        position: absolute;
+        z-index: 1;
+        top: 0;
+        left: 0;
+        right: 0;
+        transition-timing-function: ease-in;
+        transition-duration: 0.2s;
+
+        &.active {
+            pointer-events: auto;
+            opacity: 1;
+            visibility: visible;
+            position: relative;
+            z-index: 2;
+            -webkit-transform: none;
+            -ms-transform: none;
+            transform: none;
+            transition-timing-function: ease-out;
+            transition-duration: 0.3s;
+            transition-delay: 0.3s;
+        }
+    }
+}
+
+
+.list-tab-btn-v1 {
+    display: flex;
+    align-items: center;
+    position: relative;
+    gap: 20px;
+    margin-bottom: 32px;
+    overflow: auto;
+    text-wrap: nowrap;
+
+    .tf-btn-tab {
+        padding-bottom: 8px;
+        position: relative;
+
+        &:not(.active) {
+            color: var(--text-mute);
+
+            &::before {
+                width: 0%;
+                left: auto;
+                right: 0;
+            }
+        }
+
+        &::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: auto;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            @include transition3;
+        }
+    }
+
+    &.style-2 {
+        margin-bottom: 28px;
+
+        .tf-btn-tab {
+            padding-bottom: 4px;
+
+            &:not(.active) {
+                color: inherit;
+            }
+
+            &::before {
+                background: var(--text-primary);
+            }
+        }
+    }
+
+    @include res(ssm, min) {
+        &.style-2 {
+            justify-content: center;
+        }
+    }
+
+    @include res(sm, min) {
+        gap: 32px;
+    }
+}
+
+.list-tab-btn-v2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+
+    .tf-btn-tab {
+        padding: 4px 12px;
+
+        &.active,
+        &:hover {
+            background: var(--surface);
+            color: var(--primary);
+        }
+    }
+
+    @include res(md) {
+        overflow: auto;
+    }
+}

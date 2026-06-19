@@ -1,0 +1,123 @@
+@use "../../abstracts/index"as *;
+
+.ic-accordion-custom {
+    position: relative;
+    width: 12px;
+    height: 12px;
+    @include flex(center, center);
+    transition: transform 0.35s linear;
+    flex-shrink: 0;
+
+    &::after,
+    &::before {
+        content: "";
+        position: absolute;
+        background-color: var(--text-primary);
+        @include transition3;
+        border-radius: 2px;
+    }
+
+    &::before {
+        height: 100%;
+        width: 2px;
+    }
+
+    &::after {
+        height: 2px;
+        width: 100%;
+    }
+
+    &.style-white {
+
+        &::after,
+        &::before {
+            background-color: var(--white);
+        }
+    }
+
+    &.cl-2 {
+
+        &::after,
+        &::before {
+            background-color: var(--text);
+        }
+    }
+}
+.accordion-action {
+    @include flex(center, space-between);
+    padding-top: 28px;
+    padding-bottom: 0;
+    margin-bottom: 16px;
+    @include transition3;
+    gap: 12px;
+
+    .icon {
+        &::before {
+            transform: rotate(90deg);
+        }
+
+        &::after {
+            transform: rotate(180deg);
+        }
+    }
+
+    .ic-ar {
+        display: block;
+        transform: rotate(180deg);
+        @include transition3;
+    }
+
+    &.collapsed {
+        margin-bottom: 0px;
+        padding-bottom: 28px;
+
+        .ic-ar {
+            transform: rotate(0deg);
+        }
+
+        .icon {
+
+            &::before {
+                transform: rotate(0deg);
+            }
+
+            &::after {
+                transform: rotate(0deg);
+            }
+        }
+    }
+
+
+
+    @include res(lg) {
+        padding-top: 16px;
+
+        &.collapsed {
+            padding-bottom: 16px;
+        }
+    }
+}
+.accordion-faq {
+    border-bottom: 1px solid var(--line);
+
+    .accordion-action {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-weight: 500;
+        padding-top: 20px;
+        padding-bottom: 19px;
+        color: var(--text-primary);
+
+        &:not(.collapsed) {
+            margin-bottom: 0;
+            padding-bottom: 8px;
+        }
+    }
+
+    .accordion-body {
+        padding-bottom: 19px;
+        display: grid;
+        gap: 12px;
+    }
+}

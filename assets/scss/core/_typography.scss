@@ -1,0 +1,209 @@
+@use "../abstracts/index"as *;
+
+/* Typography
+============================================================== */
+
+/* Heading */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    text-rendering: optimizeLegibility;
+    font-weight: 600;
+    margin-bottom: 0;
+    color: var(--text-primary);
+}
+
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+    text-rendering: optimizeLegibility;
+    font-weight: 600;
+    margin-bottom: 0;
+    color: var(--text-primary);
+}
+
+h1,
+.h1 {
+    font-size: clamp(32px, 5vw, 56px);
+    line-height: clamp(40px, 6vw, 68px);
+}
+
+h2,
+.h2 {
+    font-size: clamp(28px, 4.2vw, 44px);
+    line-height: clamp(36px, 5vw, 56px);
+}
+
+h3,
+.h3 {
+    font-size: clamp(24px, 3.4vw, 36px);
+    line-height: clamp(32px, 4.2vw, 44px);
+}
+
+h4,
+.h4 {
+    font-size: clamp(22px, 2.6vw, 30px);
+    line-height: clamp(28px, 3.2vw, 42px);
+}
+
+h5,
+.h5 {
+    font-size: clamp(20px, 2.6vw, 24px);
+    line-height: clamp(28px, 3.2vw, 30px);
+}
+
+h6,
+.h6 {
+    font-size: 20px;
+    line-height: 26px;
+}
+
+/* Font custom */
+.font-main {
+    font-family: $font-main;
+}
+
+.font-manrope {
+    font-family: $font-manrope;
+}
+
+.text-hero {
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: clamp(52px, 7.5vw, 90px);
+}
+
+.text-body-01 {
+    font-size: 20px;
+    line-height: 30px;
+}
+
+.text-body-02 {
+    font-size: 18px;
+    line-height: 28px;
+}
+
+.text-body-03 {
+    font-size: 16px;
+    line-height: 26px;
+}
+
+.text-title {
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.text-button {
+    font-size: 16px;
+    line-height: 26px;
+}
+
+.text-button-small {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 22px;
+}
+
+.text-label {
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.text-caption-01 {
+    font-size: 14px;
+    line-height: 22px;
+}
+
+.text-caption-02 {
+    font-size: 12px;
+    line-height: 20px;
+}
+
+.text-24 {
+    font-size: clamp(18px, 2vw, 24px);
+    line-height: clamp(18px, 2vw, 24px);
+}
+
+.text-64 {
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: clamp(36px, 5vw, 64px);
+}
+
+.text-128 {
+    font-size: clamp(64px, 8vw, 128px);
+    line-height: clamp(64px, 8vw, 128px);
+}
+
+.text-80-88 {
+    font-size: clamp(40px, 6vw, 80px);
+    line-height: clamp(44px, 6.5vw, 88px);
+}
+
+/* Font size */
+@for $i from 8 through 30 {
+    .fs-#{$i} {
+        font-size: #{$i}px !important;
+    }
+}
+
+/* Line height */
+@for $i from 8 through 50 {
+    .lh-#{$i} {
+        line-height: #{$i}px !important;
+    }
+}
+
+/* Letter spacing */
+.letter-space-0 {
+    letter-spacing: 0 !important;
+}
+
+@for $i from 1 through 10 {
+    .letter-space-#{$i} {
+        letter-spacing: #{$i}#{"%"} !important;
+    }
+}
+
+@for $i from 1 through 10 {
+    .letter-space--#{$i} {
+        letter-spacing: #{"-"}#{$i}#{"%"} !important;
+    }
+}
+
+/* Responsive */
+@include res(lg, min) {
+    @for $i from 20 through 60 {
+        .lh-lg-#{$i} {
+            line-height: #{$i}px !important;
+        }
+    }
+}
+
+@include res(xl, min) {
+    .fs-xl-16 {
+        font-size: 16px !important;
+    }
+
+    .fs-xl-22 {
+        font-size: 22px !important;
+    }
+
+    @for $i from 20 through 60 {
+        .lh-xl-#{$i} {
+            line-height: #{$i}px !important;
+        }
+    }
+}
+
+@include res(xxl, min) {
+    @for $i from 20 through 60 {
+        .lh-xxl-#{$i} {
+            line-height: #{$i}px !important;
+        }
+    }
+}
